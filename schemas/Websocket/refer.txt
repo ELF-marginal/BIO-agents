@@ -1,0 +1,68 @@
+Message协议
+websocket
+Main 2 Robot
+格式 JSON
+回应规划（整个任务）
+{
+  "version": "1.0",
+  "request_id": "0001",         
+  "type": "plan",              
+  "timestamp": "2026-05-31T14:30:00Z",
+  "payload": {
+"task_no":"int"              //这是第几个任务
+      "sum_API":"int"            //表示这次规划总共需要执行多少个API
+      "workflow":[
+        {
+    "API_no":"int"              //这是第几个API（从1开始）
+    "API_name":"name"
+    "args":{
+      "param1":"1"
+      "param2":"2"
+             ...
+    }
+  }
+  {
+    "API_no":"int"
+           ...
+  }
+  .....
+      ]
+},
+  "options": {}
+}
+Robot 2 Main
+请求规划任务
+{
+  "version": "1.0",
+  "request_id": "0001",         
+  "type": "plan",
+  "timestamp": "2026-05-31T14:30:00Z",
+  "payload": {
+     "task_no":"int"              //这是第几个任务
+     "protocol_text": "TEXT"
+},
+  "options": {}
+}
+反馈执行错误
+{
+  "version": "1.0",
+  "request_id": "0001",         
+  "type": "error",
+  "timestamp": "2026-05-31T14:30:00Z",
+  "payload": {
+"task_no":"int"              //这是第几个任务
+      "error_API_no":"int"      //在执行第几个API时出错（0为不确定）
+},
+  "options": {}
+}
+反馈执行完成
+{
+  "version": "1.0",
+  "request_id": "0001",         
+  "type": "success",
+  "timestamp": "2026-05-31T14:30:00Z",
+  "payload": {
+     "task_no":"int"              //这是第几个任务
+},
+  "options": {}
+}

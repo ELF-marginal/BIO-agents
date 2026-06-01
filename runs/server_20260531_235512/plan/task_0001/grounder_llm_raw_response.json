@@ -1,0 +1,34 @@
+{
+  "provider": "deepseek",
+  "api_style": "openai_chat",
+  "model": "deepseek-chat",
+  "raw_response": {
+    "id": "14a06c91-0b8f-4cd7-958b-7e2b7a5fe62e",
+    "object": "chat.completion",
+    "created": 1780242921,
+    "model": "deepseek-v4-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"decision\":\"accept\",\"reasoning_summary\":\"The protocol step 'Open tube A' requires unscrewing the cap of tube A. The start state shows tube A is closed with cap attached. To open it, the robot must first pick up tube A with left hand, then use right hand to unscrew the cap. After opening, the cap is held in right hand; to match terminate state (tube A closed again), we need to screw the cap back on. The workflow includes: left_hand_hold tube_A, unscrew_cap, screw_cap, left_hand_place tube_A. All APIs are available.\",\"workflow\":{\"api_calls\":[{\"call_id\":\"c1\",\"api\":\"left_hand_hold\",\"args\":{\"robot\":\"robot1\",\"object\":\"tube_A\",\"location\":\"bench_center\",\"slot\":\"tube_slot_A\",\"grasp_type\":\"tube_grasp\"},\"source_step_id\":\"s1\"},{\"call_id\":\"c2\",\"api\":\"unscrew_cap\",\"args\":{\"robot\":\"robot1\",\"tube\":\"tube_A\",\"cap\":\"cap_A\"},\"source_step_id\":\"s1\"},{\"call_id\":\"c3\",\"api\":\"screw_cap\",\"args\":{\"robot\":\"robot1\",\"tube\":\"tube_A\",\"cap\":\"cap_A\"},\"source_step_id\":\"s1\"},{\"call_id\":\"c4\",\"api\":\"left_hand_place\",\"args\":{\"robot\":\"robot1\",\"object\":\"tube_A\",\"location\":\"bench_center\",\"slot\":\"tube_slot_A\"},\"source_step_id\":\"s1\"}]},\"contains_unregistered_api\":false,\"unregistered_apis\":[],\"assumptions\":[]}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 9556,
+      "completion_tokens": 344,
+      "total_tokens": 9900,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 9556
+    },
+    "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402"
+  },
+  "content": "{\"decision\":\"accept\",\"reasoning_summary\":\"The protocol step 'Open tube A' requires unscrewing the cap of tube A. The start state shows tube A is closed with cap attached. To open it, the robot must first pick up tube A with left hand, then use right hand to unscrew the cap. After opening, the cap is held in right hand; to match terminate state (tube A closed again), we need to screw the cap back on. The workflow includes: left_hand_hold tube_A, unscrew_cap, screw_cap, left_hand_place tube_A. All APIs are available.\",\"workflow\":{\"api_calls\":[{\"call_id\":\"c1\",\"api\":\"left_hand_hold\",\"args\":{\"robot\":\"robot1\",\"object\":\"tube_A\",\"location\":\"bench_center\",\"slot\":\"tube_slot_A\",\"grasp_type\":\"tube_grasp\"},\"source_step_id\":\"s1\"},{\"call_id\":\"c2\",\"api\":\"unscrew_cap\",\"args\":{\"robot\":\"robot1\",\"tube\":\"tube_A\",\"cap\":\"cap_A\"},\"source_step_id\":\"s1\"},{\"call_id\":\"c3\",\"api\":\"screw_cap\",\"args\":{\"robot\":\"robot1\",\"tube\":\"tube_A\",\"cap\":\"cap_A\"},\"source_step_id\":\"s1\"},{\"call_id\":\"c4\",\"api\":\"left_hand_place\",\"args\":{\"robot\":\"robot1\",\"object\":\"tube_A\",\"location\":\"bench_center\",\"slot\":\"tube_slot_A\"},\"source_step_id\":\"s1\"}]},\"contains_unregistered_api\":false,\"unregistered_apis\":[],\"assumptions\":[]}"
+}

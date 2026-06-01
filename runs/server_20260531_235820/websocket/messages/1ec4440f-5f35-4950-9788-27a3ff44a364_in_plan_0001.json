@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "request_id": "1ec4440f-5f35-4950-9788-27a3ff44a364",
+  "type": "plan",
+  "timestamp": "2026-05-31T15:58:34.779982Z",
+  "payload": {
+    "task_no": 1,
+    "protocol_text": "use the pipette to transfer liquid from tube B into tube A"
+  },
+  "options": {}
+}

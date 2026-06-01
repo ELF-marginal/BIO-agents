@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Robot Plan Request",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "plan"
+        },
+        "payload": {
+          "type": "object",
+          "required": ["task_no", "protocol_text"],
+          "properties": {
+            "task_no": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "protocol_text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}

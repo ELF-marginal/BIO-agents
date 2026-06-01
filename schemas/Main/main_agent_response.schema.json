@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Main Agent Plan Response",
+  "type": "object",
+  "required": ["task_no", "websocket_response", "plan_result_summary"],
+  "properties": {
+    "task_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "websocket_response": {
+      "type": "object",
+      "required": ["version", "request_id", "type", "timestamp", "payload"],
+      "properties": {
+        "type": { "const": "plan" },
+        "payload": {
+          "type": "object",
+          "required": ["task_no", "sum_API", "workflow"],
+          "properties": {
+            "task_no": { "type": "integer", "minimum": 1 },
+            "sum_API": { "type": "integer", "minimum": 0 },
+            "workflow": { "type": "array" }
+          }
+        }
+      }
+    },
+    "plan_result_summary": {
+      "type": "object",
+      "required": ["task_no", "api_count", "workflow_id"],
+      "properties": {
+        "task_no": { "type": "integer", "minimum": 1 },
+        "api_count": { "type": "integer", "minimum": 0 },
+        "workflow_id": { "type": "string" },
+        "diagnostics": { "type": "object" },
+        "output_files": { "type": "object" }
+      }
+    }
+  },
+  "additionalProperties": true
+}

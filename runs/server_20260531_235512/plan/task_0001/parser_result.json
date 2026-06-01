@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "step_count": 1,
+  "decision": "accept",
+  "reasoning_summary": "The protocol text is a single step: opening tube A. It is clear and parseable.",
+  "assumptions": []
+}

@@ -1,0 +1,2388 @@
+{
+  "protocol_id": "task_1_c27aa60a",
+  "parsed_protocol": {
+    "protocol_id": "task_1_c27aa60a",
+    "steps": [
+      {
+        "step_id": "s1",
+        "raw_text": "Open tube A",
+        "action": "open",
+        "entities": {
+          "tube": "A"
+        },
+        "parameters": {}
+      }
+    ]
+  },
+  "api_domain": {
+    "domain": "dual_arm_tube_transfer_api_qualitative",
+    "requirements": [
+      "strips",
+      "typing",
+      "negative_preconditions",
+      "dual_arm_manipulation",
+      "object_location_tracking",
+      "cap_as_independent_object",
+      "qualitative_liquid_handling",
+      "hand_capability_constraints"
+    ],
+    "types": {
+      "object": [
+        "robot",
+        "hand",
+        "container",
+        "cap",
+        "pipette",
+        "liquid",
+        "location",
+        "slot",
+        "label",
+        "rack"
+      ],
+      "robot": [
+        "dual_arm_robot"
+      ],
+      "hand": [
+        "mechanical_hand",
+        "mechanical_gripper"
+      ],
+      "container": [
+        "tube"
+      ],
+      "liquid": [
+        "sample_liquid"
+      ],
+      "rack": [
+        "tube_rack",
+        "cap_rack",
+        "pipette_stand"
+      ]
+    },
+    "predicates": {
+      "robot_at": {
+        "args": {
+          "robot": "robot",
+          "location": "location"
+        }
+      },
+      "hand_empty": {
+        "args": {
+          "robot": "robot",
+          "hand": "hand"
+        }
+      },
+      "holding": {
+        "args": {
+          "robot": "robot",
+          "hand": "hand",
+          "object": "object"
+        }
+      },
+      "object_at": {
+        "args": {
+          "object": "object",
+          "location": "location",
+          "slot": "slot"
+        }
+      },
+      "object_reachable": {
+        "args": {
+          "object": "object",
+          "location": "location",
+          "slot": "slot"
+        }
+      },
+      "slot_free": {
+        "args": {
+          "location": "location",
+          "slot": "slot"
+        }
+      },
+      "slot_occupied": {
+        "args": {
+          "location": "location",
+          "slot": "slot",
+          "object": "object"
+        }
+      },
+      "container_open": {
+        "args": {
+          "container": "container"
+        }
+      },
+      "container_closed": {
+        "args": {
+          "container": "container"
+        }
+      },
+      "cap_for": {
+        "args": {
+          "cap": "cap",
+          "container": "container"
+        }
+      },
+      "cap_attached": {
+        "args": {
+          "cap": "cap",
+          "container": "container"
+        }
+      },
+      "labeled": {
+        "args": {
+          "container": "container",
+          "label": "label"
+        }
+      },
+      "contains": {
+        "args": {
+          "container": "container",
+          "liquid": "liquid"
+        }
+      },
+      "pipette_empty": {
+        "args": {
+          "pipette": "pipette"
+        }
+      },
+      "pipette_loaded": {
+        "args": {
+          "pipette": "pipette"
+        }
+      },
+      "pipette_contains": {
+        "args": {
+          "pipette": "pipette",
+          "liquid": "liquid"
+        }
+      },
+      "can_left_hand_hold": {
+        "args": {
+          "object": "object"
+        }
+      },
+      "can_right_gripper_clamp": {
+        "args": {
+          "object": "object"
+        }
+      },
+      "can_operate_pipette": {
+        "args": {
+          "hand": "hand",
+          "pipette": "pipette"
+        }
+      },
+      "can_unscrew_cap": {
+        "args": {
+          "support_hand": "hand",
+          "cap_hand": "hand"
+        }
+      }
+    },
+    "actions": {
+      "left_hand_hold": {
+        "description": "左手机械手握持物品。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "object": {
+            "type": "object"
+          },
+          "location": {
+            "type": "location"
+          },
+          "slot": {
+            "type": "slot"
+          },
+          "grasp_type": {
+            "type": "string",
+            "enum": [
+              "tube_grasp",
+              "pipette_grasp",
+              "general_grasp"
+            ]
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "robot_at",
+              "args": {
+                "robot": "robot",
+                "location": "location"
+              }
+            },
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand"
+              }
+            },
+            {
+              "predicate": "can_left_hand_hold",
+              "args": {
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            },
+            {
+              "predicate": "object_reachable",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "slot_free",
+              "args": {
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand"
+              }
+            },
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            },
+            {
+              "predicate": "slot_occupied",
+              "args": {
+                "location": "location",
+                "slot": "slot",
+                "object": "object"
+              }
+            }
+          ]
+        }
+      },
+      "right_gripper_clamp": {
+        "description": "右手机械夹夹取物品。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "object": {
+            "type": "object"
+          },
+          "location": {
+            "type": "location"
+          },
+          "slot": {
+            "type": "slot"
+          },
+          "clamp_type": {
+            "type": "string",
+            "enum": [
+              "tube_clamp",
+              "cap_clamp",
+              "general_clamp"
+            ]
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "robot_at",
+              "args": {
+                "robot": "robot",
+                "location": "location"
+              }
+            },
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand"
+              }
+            },
+            {
+              "predicate": "can_right_gripper_clamp",
+              "args": {
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            },
+            {
+              "predicate": "object_reachable",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "slot_free",
+              "args": {
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand"
+              }
+            },
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            },
+            {
+              "predicate": "slot_occupied",
+              "args": {
+                "location": "location",
+                "slot": "slot",
+                "object": "object"
+              }
+            }
+          ]
+        }
+      },
+      "left_hand_place": {
+        "description": "左手机械手放置当前握持物品。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "object": {
+            "type": "object"
+          },
+          "location": {
+            "type": "location"
+          },
+          "slot": {
+            "type": "slot"
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "robot_at",
+              "args": {
+                "robot": "robot",
+                "location": "location"
+              }
+            },
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "slot_free",
+              "args": {
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            },
+            {
+              "predicate": "slot_occupied",
+              "args": {
+                "location": "location",
+                "slot": "slot",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "slot_free",
+              "args": {
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ]
+        }
+      },
+      "right_gripper_place": {
+        "description": "右手机械夹放置当前夹持物品。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "object": {
+            "type": "object"
+          },
+          "location": {
+            "type": "location"
+          },
+          "slot": {
+            "type": "slot"
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "robot_at",
+              "args": {
+                "robot": "robot",
+                "location": "location"
+              }
+            },
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "slot_free",
+              "args": {
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "object",
+                "location": "location",
+                "slot": "slot"
+              }
+            },
+            {
+              "predicate": "slot_occupied",
+              "args": {
+                "location": "location",
+                "slot": "slot",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand",
+                "object": "object"
+              }
+            },
+            {
+              "predicate": "slot_free",
+              "args": {
+                "location": "location",
+                "slot": "slot"
+              }
+            }
+          ]
+        }
+      },
+      "unscrew_cap": {
+        "description": "开盖。左手机械手支撑试管，右手机械夹夹住并旋开试管盖。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "tube": {
+            "type": "container"
+          },
+          "cap": {
+            "type": "cap"
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand",
+                "object": "tube"
+              }
+            },
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand"
+              }
+            },
+            {
+              "predicate": "can_unscrew_cap",
+              "args": {
+                "support_hand": "left_hand",
+                "cap_hand": "right_hand"
+              }
+            },
+            {
+              "predicate": "cap_for",
+              "args": {
+                "cap": "cap",
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "cap_attached",
+              "args": {
+                "cap": "cap",
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "container_closed",
+              "args": {
+                "container": "tube"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "container_open",
+              "args": {
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand",
+                "object": "cap"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "container_closed",
+              "args": {
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "cap_attached",
+              "args": {
+                "cap": "cap",
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand"
+              }
+            }
+          ]
+        }
+      },
+      "screw_cap": {
+        "description": "关盖。左手机械手支撑试管，右手机械夹夹持盖子并旋紧。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "tube": {
+            "type": "container"
+          },
+          "cap": {
+            "type": "cap"
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand",
+                "object": "tube"
+              }
+            },
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand",
+                "object": "cap"
+              }
+            },
+            {
+              "predicate": "cap_for",
+              "args": {
+                "cap": "cap",
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "container_open",
+              "args": {
+                "container": "tube"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "container_closed",
+              "args": {
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "cap_attached",
+              "args": {
+                "cap": "cap",
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "hand_empty",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "container_open",
+              "args": {
+                "container": "tube"
+              }
+            },
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "right_hand",
+                "object": "cap"
+              }
+            }
+          ]
+        }
+      },
+      "pipette_aspirate": {
+        "description": "移液器取液，定性表示移液器从空载变为载液。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "pipette": {
+            "type": "pipette"
+          },
+          "source_tube": {
+            "type": "container"
+          },
+          "liquid": {
+            "type": "liquid"
+          },
+          "source_location": {
+            "type": "location"
+          },
+          "source_slot": {
+            "type": "slot"
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "robot_at",
+              "args": {
+                "robot": "robot",
+                "location": "source_location"
+              }
+            },
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand",
+                "object": "pipette"
+              }
+            },
+            {
+              "predicate": "can_operate_pipette",
+              "args": {
+                "hand": "left_hand",
+                "pipette": "pipette"
+              }
+            },
+            {
+              "predicate": "pipette_empty",
+              "args": {
+                "pipette": "pipette"
+              }
+            },
+            {
+              "predicate": "container_open",
+              "args": {
+                "container": "source_tube"
+              }
+            },
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "source_tube",
+                "location": "source_location",
+                "slot": "source_slot"
+              }
+            },
+            {
+              "predicate": "contains",
+              "args": {
+                "container": "source_tube",
+                "liquid": "liquid"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "pipette_loaded",
+              "args": {
+                "pipette": "pipette"
+              }
+            },
+            {
+              "predicate": "pipette_contains",
+              "args": {
+                "pipette": "pipette",
+                "liquid": "liquid"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "pipette_empty",
+              "args": {
+                "pipette": "pipette"
+              }
+            }
+          ]
+        }
+      },
+      "pipette_dispense": {
+        "description": "移液器加液，定性表示目标容器获得液体，移液器恢复为空载。",
+        "parameters": {
+          "robot": {
+            "type": "robot"
+          },
+          "pipette": {
+            "type": "pipette"
+          },
+          "target_tube": {
+            "type": "container"
+          },
+          "liquid": {
+            "type": "liquid"
+          },
+          "target_location": {
+            "type": "location"
+          },
+          "target_slot": {
+            "type": "slot"
+          }
+        },
+        "preconditions": {
+          "all": [
+            {
+              "predicate": "robot_at",
+              "args": {
+                "robot": "robot",
+                "location": "target_location"
+              }
+            },
+            {
+              "predicate": "holding",
+              "args": {
+                "robot": "robot",
+                "hand": "left_hand",
+                "object": "pipette"
+              }
+            },
+            {
+              "predicate": "can_operate_pipette",
+              "args": {
+                "hand": "left_hand",
+                "pipette": "pipette"
+              }
+            },
+            {
+              "predicate": "pipette_loaded",
+              "args": {
+                "pipette": "pipette"
+              }
+            },
+            {
+              "predicate": "pipette_contains",
+              "args": {
+                "pipette": "pipette",
+                "liquid": "liquid"
+              }
+            },
+            {
+              "predicate": "container_open",
+              "args": {
+                "container": "target_tube"
+              }
+            },
+            {
+              "predicate": "object_at",
+              "args": {
+                "object": "target_tube",
+                "location": "target_location",
+                "slot": "target_slot"
+              }
+            }
+          ]
+        },
+        "effects": {
+          "add": [
+            {
+              "predicate": "contains",
+              "args": {
+                "container": "target_tube",
+                "liquid": "liquid"
+              }
+            },
+            {
+              "predicate": "pipette_empty",
+              "args": {
+                "pipette": "pipette"
+              }
+            }
+          ],
+          "delete": [
+            {
+              "predicate": "pipette_loaded",
+              "args": {
+                "pipette": "pipette"
+              }
+            },
+            {
+              "predicate": "pipette_contains",
+              "args": {
+                "pipette": "pipette",
+                "liquid": "liquid"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "available_apis": [
+    {
+      "name": "left_hand_hold",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "object": {
+          "type": "object"
+        },
+        "location": {
+          "type": "location"
+        },
+        "slot": {
+          "type": "slot"
+        },
+        "grasp_type": {
+          "type": "string",
+          "enum": [
+            "tube_grasp",
+            "pipette_grasp",
+            "general_grasp"
+          ]
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "robot_at",
+            "args": {
+              "robot": "robot",
+              "location": "location"
+            }
+          },
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand"
+            }
+          },
+          {
+            "predicate": "can_left_hand_hold",
+            "args": {
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          },
+          {
+            "predicate": "object_reachable",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "slot_free",
+            "args": {
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand"
+            }
+          },
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          },
+          {
+            "predicate": "slot_occupied",
+            "args": {
+              "location": "location",
+              "slot": "slot",
+              "object": "object"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "right_gripper_clamp",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "object": {
+          "type": "object"
+        },
+        "location": {
+          "type": "location"
+        },
+        "slot": {
+          "type": "slot"
+        },
+        "clamp_type": {
+          "type": "string",
+          "enum": [
+            "tube_clamp",
+            "cap_clamp",
+            "general_clamp"
+          ]
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "robot_at",
+            "args": {
+              "robot": "robot",
+              "location": "location"
+            }
+          },
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand"
+            }
+          },
+          {
+            "predicate": "can_right_gripper_clamp",
+            "args": {
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          },
+          {
+            "predicate": "object_reachable",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "slot_free",
+            "args": {
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand"
+            }
+          },
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          },
+          {
+            "predicate": "slot_occupied",
+            "args": {
+              "location": "location",
+              "slot": "slot",
+              "object": "object"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "left_hand_place",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "object": {
+          "type": "object"
+        },
+        "location": {
+          "type": "location"
+        },
+        "slot": {
+          "type": "slot"
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "robot_at",
+            "args": {
+              "robot": "robot",
+              "location": "location"
+            }
+          },
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "slot_free",
+            "args": {
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          },
+          {
+            "predicate": "slot_occupied",
+            "args": {
+              "location": "location",
+              "slot": "slot",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "slot_free",
+            "args": {
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "right_gripper_place",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "object": {
+          "type": "object"
+        },
+        "location": {
+          "type": "location"
+        },
+        "slot": {
+          "type": "slot"
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "robot_at",
+            "args": {
+              "robot": "robot",
+              "location": "location"
+            }
+          },
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "slot_free",
+            "args": {
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "object",
+              "location": "location",
+              "slot": "slot"
+            }
+          },
+          {
+            "predicate": "slot_occupied",
+            "args": {
+              "location": "location",
+              "slot": "slot",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand",
+              "object": "object"
+            }
+          },
+          {
+            "predicate": "slot_free",
+            "args": {
+              "location": "location",
+              "slot": "slot"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "unscrew_cap",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "tube": {
+          "type": "container"
+        },
+        "cap": {
+          "type": "cap"
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand",
+              "object": "tube"
+            }
+          },
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand"
+            }
+          },
+          {
+            "predicate": "can_unscrew_cap",
+            "args": {
+              "support_hand": "left_hand",
+              "cap_hand": "right_hand"
+            }
+          },
+          {
+            "predicate": "cap_for",
+            "args": {
+              "cap": "cap",
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "cap_attached",
+            "args": {
+              "cap": "cap",
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "container_closed",
+            "args": {
+              "container": "tube"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "container_open",
+            "args": {
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand",
+              "object": "cap"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "container_closed",
+            "args": {
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "cap_attached",
+            "args": {
+              "cap": "cap",
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "screw_cap",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "tube": {
+          "type": "container"
+        },
+        "cap": {
+          "type": "cap"
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand",
+              "object": "tube"
+            }
+          },
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand",
+              "object": "cap"
+            }
+          },
+          {
+            "predicate": "cap_for",
+            "args": {
+              "cap": "cap",
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "container_open",
+            "args": {
+              "container": "tube"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "container_closed",
+            "args": {
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "cap_attached",
+            "args": {
+              "cap": "cap",
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "hand_empty",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "container_open",
+            "args": {
+              "container": "tube"
+            }
+          },
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "right_hand",
+              "object": "cap"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pipette_aspirate",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "pipette": {
+          "type": "pipette"
+        },
+        "source_tube": {
+          "type": "container"
+        },
+        "liquid": {
+          "type": "liquid"
+        },
+        "source_location": {
+          "type": "location"
+        },
+        "source_slot": {
+          "type": "slot"
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "robot_at",
+            "args": {
+              "robot": "robot",
+              "location": "source_location"
+            }
+          },
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand",
+              "object": "pipette"
+            }
+          },
+          {
+            "predicate": "can_operate_pipette",
+            "args": {
+              "hand": "left_hand",
+              "pipette": "pipette"
+            }
+          },
+          {
+            "predicate": "pipette_empty",
+            "args": {
+              "pipette": "pipette"
+            }
+          },
+          {
+            "predicate": "container_open",
+            "args": {
+              "container": "source_tube"
+            }
+          },
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "source_tube",
+              "location": "source_location",
+              "slot": "source_slot"
+            }
+          },
+          {
+            "predicate": "contains",
+            "args": {
+              "container": "source_tube",
+              "liquid": "liquid"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "pipette_loaded",
+            "args": {
+              "pipette": "pipette"
+            }
+          },
+          {
+            "predicate": "pipette_contains",
+            "args": {
+              "pipette": "pipette",
+              "liquid": "liquid"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "pipette_empty",
+            "args": {
+              "pipette": "pipette"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pipette_dispense",
+      "parameters": {
+        "robot": {
+          "type": "robot"
+        },
+        "pipette": {
+          "type": "pipette"
+        },
+        "target_tube": {
+          "type": "container"
+        },
+        "liquid": {
+          "type": "liquid"
+        },
+        "target_location": {
+          "type": "location"
+        },
+        "target_slot": {
+          "type": "slot"
+        }
+      },
+      "preconditions": {
+        "all": [
+          {
+            "predicate": "robot_at",
+            "args": {
+              "robot": "robot",
+              "location": "target_location"
+            }
+          },
+          {
+            "predicate": "holding",
+            "args": {
+              "robot": "robot",
+              "hand": "left_hand",
+              "object": "pipette"
+            }
+          },
+          {
+            "predicate": "can_operate_pipette",
+            "args": {
+              "hand": "left_hand",
+              "pipette": "pipette"
+            }
+          },
+          {
+            "predicate": "pipette_loaded",
+            "args": {
+              "pipette": "pipette"
+            }
+          },
+          {
+            "predicate": "pipette_contains",
+            "args": {
+              "pipette": "pipette",
+              "liquid": "liquid"
+            }
+          },
+          {
+            "predicate": "container_open",
+            "args": {
+              "container": "target_tube"
+            }
+          },
+          {
+            "predicate": "object_at",
+            "args": {
+              "object": "target_tube",
+              "location": "target_location",
+              "slot": "target_slot"
+            }
+          }
+        ]
+      },
+      "effects": {
+        "add": [
+          {
+            "predicate": "contains",
+            "args": {
+              "container": "target_tube",
+              "liquid": "liquid"
+            }
+          },
+          {
+            "predicate": "pipette_empty",
+            "args": {
+              "pipette": "pipette"
+            }
+          }
+        ],
+        "delete": [
+          {
+            "predicate": "pipette_loaded",
+            "args": {
+              "pipette": "pipette"
+            }
+          },
+          {
+            "predicate": "pipette_contains",
+            "args": {
+              "pipette": "pipette",
+              "liquid": "liquid"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "safety_rules": [],
+  "start_lab_state": {
+    "lab_state_id": "dual_arm_tube_transfer_state_qualitative_001",
+    "domain": "dual_arm_tube_transfer_api_qualitative",
+    "objects": {
+      "robots": {
+        "robot1": {
+          "type": "dual_arm_robot",
+          "description": "一台双臂实验室机器人，包含左手机械手和右手机械夹。"
+        }
+      },
+      "hands": {
+        "left_hand": {
+          "type": "mechanical_hand",
+          "description": "左手为机械手，具备稳定握持试管和操作移液器的能力。"
+        },
+        "right_hand": {
+          "type": "mechanical_gripper",
+          "description": "右手为机械夹，具备夹取试管和试管盖的能力，不具备操作移液器的能力。"
+        }
+      },
+      "containers": {
+        "tube_A": {
+          "type": "tube",
+          "label": "label_A",
+          "description": "标签为 A 的试管，状态为盖盖状态。"
+        },
+        "tube_B": {
+          "type": "tube",
+          "label": "label_B",
+          "description": "标签为 B 的试管，状态为无盖打开状态。"
+        }
+      },
+      "caps": {
+        "cap_A": {
+          "type": "cap",
+          "description": "与试管 A 匹配的试管盖，连接在试管 A 上。"
+        }
+      },
+      "pipettes": {
+        "pipette1": {
+          "type": "pipette",
+          "description": "一个移液器，为空载状态。"
+        }
+      },
+      "liquids": {
+        "liquid_B": {
+          "type": "sample_liquid",
+          "description": "位于试管 B 中的液体。"
+        }
+      },
+      "racks": {
+        "tube_rack1": {
+          "type": "tube_rack",
+          "description": "放置试管的试管架。"
+        },
+        "cap_rack1": {
+          "type": "cap_rack",
+          "description": "放置试管盖的盖架。"
+        },
+        "pipette_stand1": {
+          "type": "pipette_stand",
+          "description": "放置移液器的移液器支架。"
+        }
+      },
+      "locations": {
+        "bench_center": {
+          "type": "location",
+          "coordinate_frame": "lab_frame",
+          "description": "实验台中央工作区域。"
+        }
+      },
+      "slots": {
+        "tube_slot_A": {
+          "type": "slot",
+          "rack": "tube_rack1",
+          "description": "试管架上的一个槽位，放置试管 A。"
+        },
+        "tube_slot_B": {
+          "type": "slot",
+          "rack": "tube_rack1",
+          "description": "试管架上的一个槽位，放置试管 B。"
+        },
+        "cap_slot_A": {
+          "type": "slot",
+          "rack": "cap_rack1",
+          "description": "盖架上的一个空槽位，可用于放置试管盖。"
+        },
+        "pipette_slot_P1": {
+          "type": "slot",
+          "rack": "pipette_stand1",
+          "description": "移液器支架上的一个槽位，放置移液器。"
+        }
+      },
+      "labels": {
+        "label_A": {
+          "type": "label",
+          "description": "试管 A 的标签。"
+        },
+        "label_B": {
+          "type": "label",
+          "description": "试管 B 的标签。"
+        }
+      }
+    },
+    "init": {
+      "predicates": [
+        {
+          "predicate": "robot_at",
+          "args": {
+            "robot": "robot1",
+            "location": "bench_center"
+          }
+        },
+        {
+          "predicate": "hand_empty",
+          "args": {
+            "robot": "robot1",
+            "hand": "left_hand"
+          }
+        },
+        {
+          "predicate": "hand_empty",
+          "args": {
+            "robot": "robot1",
+            "hand": "right_hand"
+          }
+        },
+        {
+          "predicate": "object_at",
+          "args": {
+            "object": "tube_A",
+            "location": "bench_center",
+            "slot": "tube_slot_A"
+          }
+        },
+        {
+          "predicate": "object_at",
+          "args": {
+            "object": "tube_B",
+            "location": "bench_center",
+            "slot": "tube_slot_B"
+          }
+        },
+        {
+          "predicate": "object_at",
+          "args": {
+            "object": "pipette1",
+            "location": "bench_center",
+            "slot": "pipette_slot_P1"
+          }
+        },
+        {
+          "predicate": "object_reachable",
+          "args": {
+            "object": "tube_A",
+            "location": "bench_center",
+            "slot": "tube_slot_A"
+          }
+        },
+        {
+          "predicate": "object_reachable",
+          "args": {
+            "object": "tube_B",
+            "location": "bench_center",
+            "slot": "tube_slot_B"
+          }
+        },
+        {
+          "predicate": "object_reachable",
+          "args": {
+            "object": "pipette1",
+            "location": "bench_center",
+            "slot": "pipette_slot_P1"
+          }
+        },
+        {
+          "predicate": "slot_occupied",
+          "args": {
+            "location": "bench_center",
+            "slot": "tube_slot_A",
+            "object": "tube_A"
+          }
+        },
+        {
+          "predicate": "slot_occupied",
+          "args": {
+            "location": "bench_center",
+            "slot": "tube_slot_B",
+            "object": "tube_B"
+          }
+        },
+        {
+          "predicate": "slot_occupied",
+          "args": {
+            "location": "bench_center",
+            "slot": "pipette_slot_P1",
+            "object": "pipette1"
+          }
+        },
+        {
+          "predicate": "slot_free",
+          "args": {
+            "location": "bench_center",
+            "slot": "cap_slot_A"
+          }
+        },
+        {
+          "predicate": "labeled",
+          "args": {
+            "container": "tube_A",
+            "label": "label_A"
+          }
+        },
+        {
+          "predicate": "labeled",
+          "args": {
+            "container": "tube_B",
+            "label": "label_B"
+          }
+        },
+        {
+          "predicate": "container_closed",
+          "args": {
+            "container": "tube_A"
+          }
+        },
+        {
+          "predicate": "container_open",
+          "args": {
+            "container": "tube_B"
+          }
+        },
+        {
+          "predicate": "cap_for",
+          "args": {
+            "cap": "cap_A",
+            "container": "tube_A"
+          }
+        },
+        {
+          "predicate": "cap_attached",
+          "args": {
+            "cap": "cap_A",
+            "container": "tube_A"
+          }
+        },
+        {
+          "predicate": "contains",
+          "args": {
+            "container": "tube_B",
+            "liquid": "liquid_B"
+          }
+        },
+        {
+          "predicate": "pipette_empty",
+          "args": {
+            "pipette": "pipette1"
+          }
+        },
+        {
+          "predicate": "can_left_hand_hold",
+          "args": {
+            "object": "tube_A"
+          }
+        },
+        {
+          "predicate": "can_left_hand_hold",
+          "args": {
+            "object": "tube_B"
+          }
+        },
+        {
+          "predicate": "can_left_hand_hold",
+          "args": {
+            "object": "pipette1"
+          }
+        },
+        {
+          "predicate": "can_right_gripper_clamp",
+          "args": {
+            "object": "tube_A"
+          }
+        },
+        {
+          "predicate": "can_right_gripper_clamp",
+          "args": {
+            "object": "tube_B"
+          }
+        },
+        {
+          "predicate": "can_right_gripper_clamp",
+          "args": {
+            "object": "cap_A"
+          }
+        },
+        {
+          "predicate": "can_operate_pipette",
+          "args": {
+            "hand": "left_hand",
+            "pipette": "pipette1"
+          }
+        },
+        {
+          "predicate": "can_unscrew_cap",
+          "args": {
+            "support_hand": "left_hand",
+            "cap_hand": "right_hand"
+          }
+        }
+      ]
+    }
+  },
+  "terminate_lab_state": {
+    "lab_state_id": "dual_arm_tube_transfer_state_qualitative_001",
+    "domain": "dual_arm_tube_transfer_api_qualitative",
+    "objects": {
+      "robots": {
+        "robot1": {
+          "type": "dual_arm_robot",
+          "description": "一台双臂实验室机器人，包含左手机械手和右手机械夹。"
+        }
+      },
+      "hands": {
+        "left_hand": {
+          "type": "mechanical_hand",
+          "description": "左手为机械手，具备稳定握持试管和操作移液器的能力。"
+        },
+        "right_hand": {
+          "type": "mechanical_gripper",
+          "description": "右手为机械夹，具备夹取试管和试管盖的能力，不具备操作移液器的能力。"
+        }
+      },
+      "containers": {
+        "tube_A": {
+          "type": "tube",
+          "label": "label_A",
+          "description": "标签为 A 的试管，状态为盖盖状态。"
+        },
+        "tube_B": {
+          "type": "tube",
+          "label": "label_B",
+          "description": "标签为 B 的试管，状态为无盖打开状态。"
+        }
+      },
+      "caps": {
+        "cap_A": {
+          "type": "cap",
+          "description": "与试管 A 匹配的试管盖，连接在试管 A 上。"
+        }
+      },
+      "pipettes": {
+        "pipette1": {
+          "type": "pipette",
+          "description": "一个移液器，为空载状态。"
+        }
+      },
+      "liquids": {
+        "liquid_B": {
+          "type": "sample_liquid",
+          "description": "位于试管 B 中的液体。"
+        }
+      },
+      "racks": {
+        "tube_rack1": {
+          "type": "tube_rack",
+          "description": "放置试管的试管架。"
+        },
+        "cap_rack1": {
+          "type": "cap_rack",
+          "description": "放置试管盖的盖架。"
+        },
+        "pipette_stand1": {
+          "type": "pipette_stand",
+          "description": "放置移液器的移液器支架。"
+        }
+      },
+      "locations": {
+        "bench_center": {
+          "type": "location",
+          "coordinate_frame": "lab_frame",
+          "description": "实验台中央工作区域。"
+        }
+      },
+      "slots": {
+        "tube_slot_A": {
+          "type": "slot",
+          "rack": "tube_rack1",
+          "description": "试管架上的一个槽位，放置试管 A。"
+        },
+        "tube_slot_B": {
+          "type": "slot",
+          "rack": "tube_rack1",
+          "description": "试管架上的一个槽位，放置试管 B。"
+        },
+        "cap_slot_A": {
+          "type": "slot",
+          "rack": "cap_rack1",
+          "description": "盖架上的一个空槽位，可用于放置试管盖。"
+        },
+        "pipette_slot_P1": {
+          "type": "slot",
+          "rack": "pipette_stand1",
+          "description": "移液器支架上的一个槽位，放置移液器。"
+        }
+      },
+      "labels": {
+        "label_A": {
+          "type": "label",
+          "description": "试管 A 的标签。"
+        },
+        "label_B": {
+          "type": "label",
+          "description": "试管 B 的标签。"
+        }
+      }
+    },
+    "init": {
+      "predicates": [
+        {
+          "predicate": "robot_at",
+          "args": {
+            "robot": "robot1",
+            "location": "bench_center"
+          }
+        },
+        {
+          "predicate": "hand_empty",
+          "args": {
+            "robot": "robot1",
+            "hand": "left_hand"
+          }
+        },
+        {
+          "predicate": "hand_empty",
+          "args": {
+            "robot": "robot1",
+            "hand": "right_hand"
+          }
+        },
+        {
+          "predicate": "object_at",
+          "args": {
+            "object": "tube_A",
+            "location": "bench_center",
+            "slot": "tube_slot_A"
+          }
+        },
+        {
+          "predicate": "object_at",
+          "args": {
+            "object": "tube_B",
+            "location": "bench_center",
+            "slot": "tube_slot_B"
+          }
+        },
+        {
+          "predicate": "object_at",
+          "args": {
+            "object": "pipette1",
+            "location": "bench_center",
+            "slot": "pipette_slot_P1"
+          }
+        },
+        {
+          "predicate": "object_reachable",
+          "args": {
+            "object": "tube_A",
+            "location": "bench_center",
+            "slot": "tube_slot_A"
+          }
+        },
+        {
+          "predicate": "object_reachable",
+          "args": {
+            "object": "tube_B",
+            "location": "bench_center",
+            "slot": "tube_slot_B"
+          }
+        },
+        {
+          "predicate": "object_reachable",
+          "args": {
+            "object": "pipette1",
+            "location": "bench_center",
+            "slot": "pipette_slot_P1"
+          }
+        },
+        {
+          "predicate": "slot_occupied",
+          "args": {
+            "location": "bench_center",
+            "slot": "tube_slot_A",
+            "object": "tube_A"
+          }
+        },
+        {
+          "predicate": "slot_occupied",
+          "args": {
+            "location": "bench_center",
+            "slot": "tube_slot_B",
+            "object": "tube_B"
+          }
+        },
+        {
+          "predicate": "slot_occupied",
+          "args": {
+            "location": "bench_center",
+            "slot": "pipette_slot_P1",
+            "object": "pipette1"
+          }
+        },
+        {
+          "predicate": "slot_free",
+          "args": {
+            "location": "bench_center",
+            "slot": "cap_slot_A"
+          }
+        },
+        {
+          "predicate": "labeled",
+          "args": {
+            "container": "tube_A",
+            "label": "label_A"
+          }
+        },
+        {
+          "predicate": "labeled",
+          "args": {
+            "container": "tube_B",
+            "label": "label_B"
+          }
+        },
+        {
+          "predicate": "container_closed",
+          "args": {
+            "container": "tube_A"
+          }
+        },
+        {
+          "predicate": "container_open",
+          "args": {
+            "container": "tube_B"
+          }
+        },
+        {
+          "predicate": "cap_for",
+          "args": {
+            "cap": "cap_A",
+            "container": "tube_A"
+          }
+        },
+        {
+          "predicate": "cap_attached",
+          "args": {
+            "cap": "cap_A",
+            "container": "tube_A"
+          }
+        },
+        {
+          "predicate": "contains",
+          "args": {
+            "container": "tube_B",
+            "liquid": "liquid_B"
+          }
+        },
+        {
+          "predicate": "pipette_empty",
+          "args": {
+            "pipette": "pipette1"
+          }
+        },
+        {
+          "predicate": "can_left_hand_hold",
+          "args": {
+            "object": "tube_A"
+          }
+        },
+        {
+          "predicate": "can_left_hand_hold",
+          "args": {
+            "object": "tube_B"
+          }
+        },
+        {
+          "predicate": "can_left_hand_hold",
+          "args": {
+            "object": "pipette1"
+          }
+        },
+        {
+          "predicate": "can_right_gripper_clamp",
+          "args": {
+            "object": "tube_A"
+          }
+        },
+        {
+          "predicate": "can_right_gripper_clamp",
+          "args": {
+            "object": "tube_B"
+          }
+        },
+        {
+          "predicate": "can_right_gripper_clamp",
+          "args": {
+            "object": "cap_A"
+          }
+        },
+        {
+          "predicate": "can_operate_pipette",
+          "args": {
+            "hand": "left_hand",
+            "pipette": "pipette1"
+          }
+        },
+        {
+          "predicate": "can_unscrew_cap",
+          "args": {
+            "support_hand": "left_hand",
+            "cap_hand": "right_hand"
+          }
+        }
+      ]
+    }
+  },
+  "grounding_task_instruction": "Convert parsed protocol steps into API workflow calls. Use only APIs from api_domain.actions. After completing the protocol steps, use suitable APIs to adjust the laboratory state to terminate_lab_state."
+}

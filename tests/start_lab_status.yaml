@@ -1,0 +1,242 @@
+lab_state_id: dual_arm_tube_transfer_state_qualitative_001
+domain: dual_arm_tube_transfer_api_qualitative
+
+objects:
+
+  robots:
+    robot1:
+      type: dual_arm_robot
+      description: 一台双臂实验室机器人，包含左手机械手和右手机械夹。
+
+  hands:
+    left_hand:
+      type: mechanical_hand
+      description: 左手为机械手，具备稳定握持试管和操作移液器的能力。
+
+    right_hand:
+      type: mechanical_gripper
+      description: 右手为机械夹，具备夹取试管和试管盖的能力，不具备操作移液器的能力。
+
+  containers:
+    tube_A:
+      type: tube
+      label: label_A
+      description: 标签为 A 的试管，状态为盖盖状态。
+
+    tube_B:
+      type: tube
+      label: label_B
+      description: 标签为 B 的试管，状态为无盖打开状态。
+
+  caps:
+    cap_A:
+      type: cap
+      description: 与试管 A 匹配的试管盖，连接在试管 A 上。
+
+  pipettes:
+    pipette1:
+      type: pipette
+      description: 一个移液器，为空载状态。
+
+  liquids:
+    liquid_B:
+      type: sample_liquid
+      description: 位于试管 B 中的液体。
+
+  racks:
+    tube_rack1:
+      type: tube_rack
+      description: 放置试管的试管架。
+
+    cap_rack1:
+      type: cap_rack
+      description: 放置试管盖的盖架。
+
+    pipette_stand1:
+      type: pipette_stand
+      description: 放置移液器的移液器支架。
+
+  locations:
+    bench_center:
+      type: location
+      coordinate_frame: lab_frame
+      description: 实验台中央工作区域。
+
+  slots:
+    tube_slot_A:
+      type: slot
+      rack: tube_rack1
+      description: 试管架上的一个槽位，放置试管 A。
+
+    tube_slot_B:
+      type: slot
+      rack: tube_rack1
+      description: 试管架上的一个槽位，放置试管 B。
+
+    cap_slot_A:
+      type: slot
+      rack: cap_rack1
+      description: 盖架上的一个空槽位，可用于放置试管盖。
+
+    pipette_slot_P1:
+      type: slot
+      rack: pipette_stand1
+      description: 移液器支架上的一个槽位，放置移液器。
+
+  labels:
+    label_A:
+      type: label
+      description: 试管 A 的标签。
+
+    label_B:
+      type: label
+      description: 试管 B 的标签。
+
+init:
+
+  predicates:
+
+    - predicate: robot_at
+      args:
+        robot: robot1
+        location: bench_center
+
+    - predicate: hand_empty
+      args:
+        robot: robot1
+        hand: left_hand
+
+    - predicate: hand_empty
+      args:
+        robot: robot1
+        hand: right_hand
+
+    - predicate: object_at
+      args:
+        object: tube_A
+        location: bench_center
+        slot: tube_slot_A
+
+    - predicate: object_at
+      args:
+        object: tube_B
+        location: bench_center
+        slot: tube_slot_B
+
+    - predicate: object_at
+      args:
+        object: pipette1
+        location: bench_center
+        slot: pipette_slot_P1
+
+    - predicate: object_reachable
+      args:
+        object: tube_A
+        location: bench_center
+        slot: tube_slot_A
+
+    - predicate: object_reachable
+      args:
+        object: tube_B
+        location: bench_center
+        slot: tube_slot_B
+
+    - predicate: object_reachable
+      args:
+        object: pipette1
+        location: bench_center
+        slot: pipette_slot_P1
+
+    - predicate: slot_occupied
+      args:
+        location: bench_center
+        slot: tube_slot_A
+        object: tube_A
+
+    - predicate: slot_occupied
+      args:
+        location: bench_center
+        slot: tube_slot_B
+        object: tube_B
+
+    - predicate: slot_occupied
+      args:
+        location: bench_center
+        slot: pipette_slot_P1
+        object: pipette1
+
+    - predicate: slot_free
+      args:
+        location: bench_center
+        slot: cap_slot_A
+
+    - predicate: labeled
+      args:
+        container: tube_A
+        label: label_A
+
+    - predicate: labeled
+      args:
+        container: tube_B
+        label: label_B
+
+    - predicate: container_closed
+      args:
+        container: tube_A
+
+    - predicate: container_open
+      args:
+        container: tube_B
+
+    - predicate: cap_for
+      args:
+        cap: cap_A
+        container: tube_A
+
+    - predicate: cap_attached
+      args:
+        cap: cap_A
+        container: tube_A
+
+    - predicate: contains
+      args:
+        container: tube_B
+        liquid: liquid_B
+
+    - predicate: pipette_empty
+      args:
+        pipette: pipette1
+
+    - predicate: can_left_hand_hold
+      args:
+        object: tube_A
+
+    - predicate: can_left_hand_hold
+      args:
+        object: tube_B
+
+    - predicate: can_left_hand_hold
+      args:
+        object: pipette1
+
+    - predicate: can_right_gripper_clamp
+      args:
+        object: tube_A
+
+    - predicate: can_right_gripper_clamp
+      args:
+        object: tube_B
+
+    - predicate: can_right_gripper_clamp
+      args:
+        object: cap_A
+
+    - predicate: can_operate_pipette
+      args:
+        hand: left_hand
+        pipette: pipette1
+
+    - predicate: can_unscrew_cap
+      args:
+        support_hand: left_hand
+        cap_hand: right_hand

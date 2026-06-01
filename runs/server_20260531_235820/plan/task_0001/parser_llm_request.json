@@ -1,0 +1,17 @@
+{
+  "provider": "deepseek",
+  "api_style": "openai_chat",
+  "model": "deepseek-chat",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "temperature": 0.0,
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict lab protocol parser. Return JSON only, no markdown. Output schema: {\"decision\":\"accept\",\"reasoning_summary\":\"...\",\"parsed_protocol\":{\"protocol_id\":\"...\",\"steps\":[{\"step_id\":\"s1\",\"raw_text\":\"...\",\"action\":\"...\",\"entities\":{},\"parameters\":{}}]},\"assumptions\":[]}. Keep explicit numeric values and units in parameters."
+    },
+    {
+      "role": "user",
+      "content": "{\"protocol_text\": \"use the pipette to transfer liquid from tube B into tube A\", \"task\": \"Parse protocol text into structured protocol steps. Return JSON only.\"}"
+    }
+  ]
+}

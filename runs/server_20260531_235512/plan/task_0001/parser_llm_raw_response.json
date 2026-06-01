@@ -1,0 +1,34 @@
+{
+  "provider": "deepseek",
+  "api_style": "openai_chat",
+  "model": "deepseek-chat",
+  "raw_response": {
+    "id": "53e0fe04-f3b4-4011-a746-3b468dcb083b",
+    "object": "chat.completion",
+    "created": 1780242920,
+    "model": "deepseek-v4-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"decision\": \"accept\",\n  \"reasoning_summary\": \"The protocol text is a single step: opening tube A. It is clear and parseable.\",\n  \"parsed_protocol\": {\n    \"protocol_id\": \"protocol_1\",\n    \"steps\": [\n      {\n        \"step_id\": \"s1\",\n        \"raw_text\": \"Open tube A\",\n        \"action\": \"open\",\n        \"entities\": {\n          \"tube\": \"A\"\n        },\n        \"parameters\": {}\n      }\n    ]\n  },\n  \"assumptions\": []\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 114,
+      "completion_tokens": 119,
+      "total_tokens": 233,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 114
+    },
+    "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402"
+  },
+  "content": "{\n  \"decision\": \"accept\",\n  \"reasoning_summary\": \"The protocol text is a single step: opening tube A. It is clear and parseable.\",\n  \"parsed_protocol\": {\n    \"protocol_id\": \"protocol_1\",\n    \"steps\": [\n      {\n        \"step_id\": \"s1\",\n        \"raw_text\": \"Open tube A\",\n        \"action\": \"open\",\n        \"entities\": {\n          \"tube\": \"A\"\n        },\n        \"parameters\": {}\n      }\n    ]\n  },\n  \"assumptions\": []\n}"
+}

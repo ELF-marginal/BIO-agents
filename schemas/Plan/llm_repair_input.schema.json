@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LLMRepairInput",
+  "type": "object",
+  "required": [
+    "protocol_text",
+    "parsed_steps",
+    "workflow_before_repair",
+    "validation_issues",
+    "available_apis",
+    "api_domain",
+    "task"
+  ],
+  "properties": {
+    "protocol_text": { "type": "string" },
+    "parsed_steps": { "type": "array" },
+    "workflow_before_repair": { "type": "object" },
+    "validation_issues": { "type": "array" },
+    "available_apis": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "api_domain": { "type": "object" },
+    "task": { "type": "string" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "task_no": 1,
+  "workflow_id": "wf_task_1_b6d4dd76",
+  "api_count": 13,
+  "parser_enabled": true,
+  "grounder_enabled": true,
+  "validator_enabled": false,
+  "repair_enabled": false,
+  "validation_valid": true,
+  "repair_skipped_reason": "repair_disabled_by_config"
+}

@@ -1,0 +1,17 @@
+{
+  "protocol_id": "task_1_b6d4dd76",
+  "steps": [
+    {
+      "step_id": "s1",
+      "raw_text": "use the pipette to transfer liquid from tube B into tube A",
+      "action": "transfer",
+      "entities": {
+        "source": "tube B",
+        "destination": "tube A",
+        "instrument": "pipette",
+        "substance": "liquid"
+      },
+      "parameters": {}
+    }
+  ]
+}

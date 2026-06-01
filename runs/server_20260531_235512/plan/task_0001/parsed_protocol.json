@@ -1,0 +1,14 @@
+{
+  "protocol_id": "task_1_c27aa60a",
+  "steps": [
+    {
+      "step_id": "s1",
+      "raw_text": "Open tube A",
+      "action": "open",
+      "entities": {
+        "tube": "A"
+      },
+      "parameters": {}
+    }
+  ]
+}

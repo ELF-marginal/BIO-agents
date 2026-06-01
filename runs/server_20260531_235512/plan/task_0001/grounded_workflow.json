@@ -1,0 +1,49 @@
+{
+  "workflow_id": "wf_task_1_c27aa60a",
+  "protocol_id": "task_1_c27aa60a",
+  "api_calls": [
+    {
+      "call_id": "c1",
+      "api": "left_hand_hold",
+      "args": {
+        "robot": "robot1",
+        "object": "tube_A",
+        "location": "bench_center",
+        "slot": "tube_slot_A",
+        "grasp_type": "tube_grasp"
+      },
+      "source_step_id": "s1"
+    },
+    {
+      "call_id": "c2",
+      "api": "unscrew_cap",
+      "args": {
+        "robot": "robot1",
+        "tube": "tube_A",
+        "cap": "cap_A"
+      },
+      "source_step_id": "s1"
+    },
+    {
+      "call_id": "c3",
+      "api": "screw_cap",
+      "args": {
+        "robot": "robot1",
+        "tube": "tube_A",
+        "cap": "cap_A"
+      },
+      "source_step_id": "s1"
+    },
+    {
+      "call_id": "c4",
+      "api": "left_hand_place",
+      "args": {
+        "robot": "robot1",
+        "object": "tube_A",
+        "location": "bench_center",
+        "slot": "tube_slot_A"
+      },
+      "source_step_id": "s1"
+    }
+  ]
+}

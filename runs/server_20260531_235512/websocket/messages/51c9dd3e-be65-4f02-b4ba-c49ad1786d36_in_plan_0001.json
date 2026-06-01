@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "request_id": "51c9dd3e-be65-4f02-b4ba-c49ad1786d36",
+  "type": "plan",
+  "timestamp": "2026-05-31T15:55:20.181725Z",
+  "payload": {
+    "task_no": 1,
+    "protocol_text": "Open tube A"
+  },
+  "options": {}
+}

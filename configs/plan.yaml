@@ -1,0 +1,47 @@
+﻿plan:
+  parser_enabled: true
+  grounder_enabled: true
+  validator_enabled: false
+  repair_enabled: false
+
+llm:
+  provider: "deepseek"
+  api_style: "openai_chat"
+  model: "deepseek-chat"
+  api_key: ""
+  endpoint: "https://api.deepseek.com/chat/completions"
+  temperature: 0.0
+  max_retries: 3
+  timeout_seconds: 60
+
+prompts:
+  parser_append_path: "rules/Plan/prompt_parser.txt"
+  grounder_append_path: "rules/Plan/prompt_ground.txt"
+  repair_append_path: "rules/Plan/prompt_repair.txt"
+
+parser:
+  require_json_output: true
+  require_schema_validation: true
+  max_chars: 8000
+
+grounder:
+  require_json_output: true
+  require_schema_validation: true
+
+validator:
+  stop_on_error: false
+
+repair:
+  max_repair_rounds: 1
+  only_when_unresolved: true
+  allowed_issue_types:
+    - "UnknownAPI"
+    - "SafetyRuleBindingError"
+    - "safety_violation"
+    - "safety_rule_violation"
+    - "PreconditionViolation"
+    - "MissingParameter"
+    - "ParameterTypeError"
+    - "ParameterRangeError"
+    - "ParameterUnitError"
+

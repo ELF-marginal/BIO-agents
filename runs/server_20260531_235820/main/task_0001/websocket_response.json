@@ -1,0 +1,150 @@
+{
+  "version": "1.0",
+  "request_id": "1ec4440f-5f35-4950-9788-27a3ff44a364",
+  "type": "plan",
+  "timestamp": "2026-05-31T15:58:45.953859Z",
+  "payload": {
+    "task_no": 1,
+    "sum_API": 13,
+    "workflow": [
+      {
+        "API_no": 1,
+        "API_name": "left_hand_hold",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A",
+          "grasp_type": "tube_grasp"
+        }
+      },
+      {
+        "API_no": 2,
+        "API_name": "right_gripper_clamp",
+        "args": {
+          "robot": "robot1",
+          "object": "cap_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A",
+          "clamp_type": "cap_clamp"
+        }
+      },
+      {
+        "API_no": 3,
+        "API_name": "unscrew_cap",
+        "args": {
+          "robot": "robot1",
+          "tube": "tube_A",
+          "cap": "cap_A"
+        }
+      },
+      {
+        "API_no": 4,
+        "API_name": "right_gripper_place",
+        "args": {
+          "robot": "robot1",
+          "object": "cap_A",
+          "location": "bench_center",
+          "slot": "cap_slot_A"
+        }
+      },
+      {
+        "API_no": 5,
+        "API_name": "left_hand_place",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A"
+        }
+      },
+      {
+        "API_no": 6,
+        "API_name": "left_hand_hold",
+        "args": {
+          "robot": "robot1",
+          "object": "pipette1",
+          "location": "bench_center",
+          "slot": "pipette_slot_P1",
+          "grasp_type": "pipette_grasp"
+        }
+      },
+      {
+        "API_no": 7,
+        "API_name": "pipette_aspirate",
+        "args": {
+          "robot": "robot1",
+          "pipette": "pipette1",
+          "source_tube": "tube_B",
+          "liquid": "liquid_B",
+          "source_location": "bench_center",
+          "source_slot": "tube_slot_B"
+        }
+      },
+      {
+        "API_no": 8,
+        "API_name": "pipette_dispense",
+        "args": {
+          "robot": "robot1",
+          "pipette": "pipette1",
+          "target_tube": "tube_A",
+          "liquid": "liquid_B",
+          "target_location": "bench_center",
+          "target_slot": "tube_slot_A"
+        }
+      },
+      {
+        "API_no": 9,
+        "API_name": "left_hand_place",
+        "args": {
+          "robot": "robot1",
+          "object": "pipette1",
+          "location": "bench_center",
+          "slot": "pipette_slot_P1"
+        }
+      },
+      {
+        "API_no": 10,
+        "API_name": "left_hand_hold",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A",
+          "grasp_type": "tube_grasp"
+        }
+      },
+      {
+        "API_no": 11,
+        "API_name": "right_gripper_clamp",
+        "args": {
+          "robot": "robot1",
+          "object": "cap_A",
+          "location": "bench_center",
+          "slot": "cap_slot_A",
+          "clamp_type": "cap_clamp"
+        }
+      },
+      {
+        "API_no": 12,
+        "API_name": "screw_cap",
+        "args": {
+          "robot": "robot1",
+          "tube": "tube_A",
+          "cap": "cap_A"
+        }
+      },
+      {
+        "API_no": 13,
+        "API_name": "left_hand_place",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A"
+        }
+      }
+    ]
+  },
+  "options": {}
+}

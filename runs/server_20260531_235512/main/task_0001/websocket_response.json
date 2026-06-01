@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "request_id": "51c9dd3e-be65-4f02-b4ba-c49ad1786d36",
+  "type": "plan",
+  "timestamp": "2026-05-31T15:55:25.795702Z",
+  "payload": {
+    "task_no": 1,
+    "sum_API": 4,
+    "workflow": [
+      {
+        "API_no": 1,
+        "API_name": "left_hand_hold",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A",
+          "grasp_type": "tube_grasp"
+        }
+      },
+      {
+        "API_no": 2,
+        "API_name": "unscrew_cap",
+        "args": {
+          "robot": "robot1",
+          "tube": "tube_A",
+          "cap": "cap_A"
+        }
+      },
+      {
+        "API_no": 3,
+        "API_name": "screw_cap",
+        "args": {
+          "robot": "robot1",
+          "tube": "tube_A",
+          "cap": "cap_A"
+        }
+      },
+      {
+        "API_no": 4,
+        "API_name": "left_hand_place",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A"
+        }
+      }
+    ]
+  },
+  "options": {}
+}

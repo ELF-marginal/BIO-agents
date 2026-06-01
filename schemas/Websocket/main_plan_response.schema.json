@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Main Plan Response",
+  "allOf": [
+    {
+      "$ref": "envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "plan"
+        },
+        "payload": {
+          "type": "object",
+          "required": ["task_no", "sum_API", "workflow"],
+          "properties": {
+            "task_no": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sum_API": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "workflow": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["API_no", "API_name", "args"],
+                "properties": {
+                  "API_no": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "API_name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "args": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}

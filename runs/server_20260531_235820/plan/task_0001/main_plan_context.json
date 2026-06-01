@@ -1,0 +1,7 @@
+{
+  "task_no": 1,
+  "start_lab_state_path": "D:\\Pycharmprojects\\Agent_server\\Agent\\tests\\start_lab_status.yaml",
+  "terminate_lab_state_path": "D:\\Pycharmprojects\\Agent_server\\Agent\\tests\\terminate_lab_state.yaml",
+  "api_domain_path": "D:\\Pycharmprojects\\Agent_server\\Agent\\tests\\api_domain.yaml",
+  "safety_rules_path": "D:\\Pycharmprojects\\Agent_server\\Agent\\tests\\safety_rules.yaml"
+}

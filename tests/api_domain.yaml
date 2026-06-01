@@ -1,0 +1,692 @@
+domain: dual_arm_tube_transfer_api_qualitative
+
+requirements:
+  - strips
+  - typing
+  - negative_preconditions
+  - dual_arm_manipulation
+  - object_location_tracking
+  - cap_as_independent_object
+  - qualitative_liquid_handling
+  - hand_capability_constraints
+
+types:
+  object:
+    - robot
+    - hand
+    - container
+    - cap
+    - pipette
+    - liquid
+    - location
+    - slot
+    - label
+    - rack
+
+  robot:
+    - dual_arm_robot
+
+  hand:
+    - mechanical_hand
+    - mechanical_gripper
+
+  container:
+    - tube
+
+  liquid:
+    - sample_liquid
+
+  rack:
+    - tube_rack
+    - cap_rack
+    - pipette_stand
+
+predicates:
+
+  robot_at:
+    args:
+      robot: robot
+      location: location
+
+  hand_empty:
+    args:
+      robot: robot
+      hand: hand
+
+  holding:
+    args:
+      robot: robot
+      hand: hand
+      object: object
+
+  object_at:
+    args:
+      object: object
+      location: location
+      slot: slot
+
+  object_reachable:
+    args:
+      object: object
+      location: location
+      slot: slot
+
+  slot_free:
+    args:
+      location: location
+      slot: slot
+
+  slot_occupied:
+    args:
+      location: location
+      slot: slot
+      object: object
+
+  container_open:
+    args:
+      container: container
+
+  container_closed:
+    args:
+      container: container
+
+  cap_for:
+    args:
+      cap: cap
+      container: container
+
+  cap_attached:
+    args:
+      cap: cap
+      container: container
+
+  labeled:
+    args:
+      container: container
+      label: label
+
+  contains:
+    args:
+      container: container
+      liquid: liquid
+
+  pipette_empty:
+    args:
+      pipette: pipette
+
+  pipette_loaded:
+    args:
+      pipette: pipette
+
+  pipette_contains:
+    args:
+      pipette: pipette
+      liquid: liquid
+
+  can_left_hand_hold:
+    args:
+      object: object
+
+  can_right_gripper_clamp:
+    args:
+      object: object
+
+  can_operate_pipette:
+    args:
+      hand: hand
+      pipette: pipette
+
+  can_unscrew_cap:
+    args:
+      support_hand: hand
+      cap_hand: hand
+
+actions:
+
+  left_hand_hold:
+    description: 左手机械手握持物品。
+    parameters:
+      robot:
+        type: robot
+      object:
+        type: object
+      location:
+        type: location
+      slot:
+        type: slot
+      grasp_type:
+        type: string
+        enum:
+          - tube_grasp
+          - pipette_grasp
+          - general_grasp
+
+    preconditions:
+      all:
+        - predicate: robot_at
+          args:
+            robot: robot
+            location: location
+
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: left_hand
+
+        - predicate: can_left_hand_hold
+          args:
+            object: object
+
+        - predicate: object_at
+          args:
+            object: object
+            location: location
+            slot: slot
+
+        - predicate: object_reachable
+          args:
+            object: object
+            location: location
+            slot: slot
+
+    effects:
+      add:
+        - predicate: holding
+          args:
+            robot: robot
+            hand: left_hand
+            object: object
+
+        - predicate: slot_free
+          args:
+            location: location
+            slot: slot
+
+      delete:
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: left_hand
+
+        - predicate: object_at
+          args:
+            object: object
+            location: location
+            slot: slot
+
+        - predicate: slot_occupied
+          args:
+            location: location
+            slot: slot
+            object: object
+
+  right_gripper_clamp:
+    description: 右手机械夹夹取物品。
+    parameters:
+      robot:
+        type: robot
+      object:
+        type: object
+      location:
+        type: location
+      slot:
+        type: slot
+      clamp_type:
+        type: string
+        enum:
+          - tube_clamp
+          - cap_clamp
+          - general_clamp
+
+    preconditions:
+      all:
+        - predicate: robot_at
+          args:
+            robot: robot
+            location: location
+
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: right_hand
+
+        - predicate: can_right_gripper_clamp
+          args:
+            object: object
+
+        - predicate: object_at
+          args:
+            object: object
+            location: location
+            slot: slot
+
+        - predicate: object_reachable
+          args:
+            object: object
+            location: location
+            slot: slot
+
+    effects:
+      add:
+        - predicate: holding
+          args:
+            robot: robot
+            hand: right_hand
+            object: object
+
+        - predicate: slot_free
+          args:
+            location: location
+            slot: slot
+
+      delete:
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: right_hand
+
+        - predicate: object_at
+          args:
+            object: object
+            location: location
+            slot: slot
+
+        - predicate: slot_occupied
+          args:
+            location: location
+            slot: slot
+            object: object
+
+  left_hand_place:
+    description: 左手机械手放置当前握持物品。
+    parameters:
+      robot:
+        type: robot
+      object:
+        type: object
+      location:
+        type: location
+      slot:
+        type: slot
+
+    preconditions:
+      all:
+        - predicate: robot_at
+          args:
+            robot: robot
+            location: location
+
+        - predicate: holding
+          args:
+            robot: robot
+            hand: left_hand
+            object: object
+
+        - predicate: slot_free
+          args:
+            location: location
+            slot: slot
+
+    effects:
+      add:
+        - predicate: object_at
+          args:
+            object: object
+            location: location
+            slot: slot
+
+        - predicate: slot_occupied
+          args:
+            location: location
+            slot: slot
+            object: object
+
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: left_hand
+
+      delete:
+        - predicate: holding
+          args:
+            robot: robot
+            hand: left_hand
+            object: object
+
+        - predicate: slot_free
+          args:
+            location: location
+            slot: slot
+
+  right_gripper_place:
+    description: 右手机械夹放置当前夹持物品。
+    parameters:
+      robot:
+        type: robot
+      object:
+        type: object
+      location:
+        type: location
+      slot:
+        type: slot
+
+    preconditions:
+      all:
+        - predicate: robot_at
+          args:
+            robot: robot
+            location: location
+
+        - predicate: holding
+          args:
+            robot: robot
+            hand: right_hand
+            object: object
+
+        - predicate: slot_free
+          args:
+            location: location
+            slot: slot
+
+    effects:
+      add:
+        - predicate: object_at
+          args:
+            object: object
+            location: location
+            slot: slot
+
+        - predicate: slot_occupied
+          args:
+            location: location
+            slot: slot
+            object: object
+
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: right_hand
+
+      delete:
+        - predicate: holding
+          args:
+            robot: robot
+            hand: right_hand
+            object: object
+
+        - predicate: slot_free
+          args:
+            location: location
+            slot: slot
+
+  unscrew_cap:
+    description: 开盖。左手机械手支撑试管，右手机械夹夹住并旋开试管盖。
+    parameters:
+      robot:
+        type: robot
+      tube:
+        type: container
+      cap:
+        type: cap
+
+    preconditions:
+      all:
+        - predicate: holding
+          args:
+            robot: robot
+            hand: left_hand
+            object: tube
+
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: right_hand
+
+        - predicate: can_unscrew_cap
+          args:
+            support_hand: left_hand
+            cap_hand: right_hand
+
+        - predicate: cap_for
+          args:
+            cap: cap
+            container: tube
+
+        - predicate: cap_attached
+          args:
+            cap: cap
+            container: tube
+
+        - predicate: container_closed
+          args:
+            container: tube
+
+    effects:
+      add:
+        - predicate: container_open
+          args:
+            container: tube
+
+        - predicate: holding
+          args:
+            robot: robot
+            hand: right_hand
+            object: cap
+
+      delete:
+        - predicate: container_closed
+          args:
+            container: tube
+
+        - predicate: cap_attached
+          args:
+            cap: cap
+            container: tube
+
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: right_hand
+
+  screw_cap:
+    description: 关盖。左手机械手支撑试管，右手机械夹夹持盖子并旋紧。
+    parameters:
+      robot:
+        type: robot
+      tube:
+        type: container
+      cap:
+        type: cap
+
+    preconditions:
+      all:
+        - predicate: holding
+          args:
+            robot: robot
+            hand: left_hand
+            object: tube
+
+        - predicate: holding
+          args:
+            robot: robot
+            hand: right_hand
+            object: cap
+
+        - predicate: cap_for
+          args:
+            cap: cap
+            container: tube
+
+        - predicate: container_open
+          args:
+            container: tube
+
+    effects:
+      add:
+        - predicate: container_closed
+          args:
+            container: tube
+
+        - predicate: cap_attached
+          args:
+            cap: cap
+            container: tube
+
+        - predicate: hand_empty
+          args:
+            robot: robot
+            hand: right_hand
+
+      delete:
+        - predicate: container_open
+          args:
+            container: tube
+
+        - predicate: holding
+          args:
+            robot: robot
+            hand: right_hand
+            object: cap
+
+  pipette_aspirate:
+    description: 移液器取液，定性表示移液器从空载变为载液。
+    parameters:
+      robot:
+        type: robot
+      pipette:
+        type: pipette
+      source_tube:
+        type: container
+      liquid:
+        type: liquid
+      source_location:
+        type: location
+      source_slot:
+        type: slot
+
+    preconditions:
+      all:
+        - predicate: robot_at
+          args:
+            robot: robot
+            location: source_location
+
+        - predicate: holding
+          args:
+            robot: robot
+            hand: left_hand
+            object: pipette
+
+        - predicate: can_operate_pipette
+          args:
+            hand: left_hand
+            pipette: pipette
+
+        - predicate: pipette_empty
+          args:
+            pipette: pipette
+
+        - predicate: container_open
+          args:
+            container: source_tube
+
+        - predicate: object_at
+          args:
+            object: source_tube
+            location: source_location
+            slot: source_slot
+
+        - predicate: contains
+          args:
+            container: source_tube
+            liquid: liquid
+
+    effects:
+      add:
+        - predicate: pipette_loaded
+          args:
+            pipette: pipette
+
+        - predicate: pipette_contains
+          args:
+            pipette: pipette
+            liquid: liquid
+
+      delete:
+        - predicate: pipette_empty
+          args:
+            pipette: pipette
+
+  pipette_dispense:
+    description: 移液器加液，定性表示目标容器获得液体，移液器恢复为空载。
+    parameters:
+      robot:
+        type: robot
+      pipette:
+        type: pipette
+      target_tube:
+        type: container
+      liquid:
+        type: liquid
+      target_location:
+        type: location
+      target_slot:
+        type: slot
+
+    preconditions:
+      all:
+        - predicate: robot_at
+          args:
+            robot: robot
+            location: target_location
+
+        - predicate: holding
+          args:
+            robot: robot
+            hand: left_hand
+            object: pipette
+
+        - predicate: can_operate_pipette
+          args:
+            hand: left_hand
+            pipette: pipette
+
+        - predicate: pipette_loaded
+          args:
+            pipette: pipette
+
+        - predicate: pipette_contains
+          args:
+            pipette: pipette
+            liquid: liquid
+
+        - predicate: container_open
+          args:
+            container: target_tube
+
+        - predicate: object_at
+          args:
+            object: target_tube
+            location: target_location
+            slot: target_slot
+
+    effects:
+      add:
+        - predicate: contains
+          args:
+            container: target_tube
+            liquid: liquid
+
+        - predicate: pipette_empty
+          args:
+            pipette: pipette
+
+      delete:
+        - predicate: pipette_loaded
+          args:
+            pipette: pipette
+
+        - predicate: pipette_contains
+          args:
+            pipette: pipette
+            liquid: liquid

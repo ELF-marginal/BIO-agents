@@ -1,0 +1,12 @@
+agents:
+  plan:
+    enabled: true
+
+plan_inputs:
+  start_lab_state_path: "tests/start_lab_status.yaml"
+  terminate_lab_state_path: "tests/terminate_lab_state.yaml"
+  api_domain_path: "tests/api_domain.yaml"
+  safety_rules_path: "tests/safety_rules.yaml"
+
+logging:
+  save_main_events: true

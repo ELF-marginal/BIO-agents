@@ -1,0 +1,170 @@
+{
+  "enabled": false,
+  "skipped_reason": "repair_disabled_by_config",
+  "repaired": false,
+  "repair_success": true,
+  "workflow": {
+    "workflow_id": "wf_task_1_b6d4dd76",
+    "protocol_id": "task_1_b6d4dd76",
+    "api_calls": [
+      {
+        "call_id": "c1",
+        "api": "left_hand_hold",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A",
+          "grasp_type": "tube_grasp"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c2",
+        "api": "right_gripper_clamp",
+        "args": {
+          "robot": "robot1",
+          "object": "cap_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A",
+          "clamp_type": "cap_clamp"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c3",
+        "api": "unscrew_cap",
+        "args": {
+          "robot": "robot1",
+          "tube": "tube_A",
+          "cap": "cap_A"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c4",
+        "api": "right_gripper_place",
+        "args": {
+          "robot": "robot1",
+          "object": "cap_A",
+          "location": "bench_center",
+          "slot": "cap_slot_A"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c5",
+        "api": "left_hand_place",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c6",
+        "api": "left_hand_hold",
+        "args": {
+          "robot": "robot1",
+          "object": "pipette1",
+          "location": "bench_center",
+          "slot": "pipette_slot_P1",
+          "grasp_type": "pipette_grasp"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c7",
+        "api": "pipette_aspirate",
+        "args": {
+          "robot": "robot1",
+          "pipette": "pipette1",
+          "source_tube": "tube_B",
+          "liquid": "liquid_B",
+          "source_location": "bench_center",
+          "source_slot": "tube_slot_B"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c8",
+        "api": "pipette_dispense",
+        "args": {
+          "robot": "robot1",
+          "pipette": "pipette1",
+          "target_tube": "tube_A",
+          "liquid": "liquid_B",
+          "target_location": "bench_center",
+          "target_slot": "tube_slot_A"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c9",
+        "api": "left_hand_place",
+        "args": {
+          "robot": "robot1",
+          "object": "pipette1",
+          "location": "bench_center",
+          "slot": "pipette_slot_P1"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c10",
+        "api": "left_hand_hold",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A",
+          "grasp_type": "tube_grasp"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c11",
+        "api": "right_gripper_clamp",
+        "args": {
+          "robot": "robot1",
+          "object": "cap_A",
+          "location": "bench_center",
+          "slot": "cap_slot_A",
+          "clamp_type": "cap_clamp"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c12",
+        "api": "screw_cap",
+        "args": {
+          "robot": "robot1",
+          "tube": "tube_A",
+          "cap": "cap_A"
+        },
+        "source_step_id": "s1"
+      },
+      {
+        "call_id": "c13",
+        "api": "left_hand_place",
+        "args": {
+          "robot": "robot1",
+          "object": "tube_A",
+          "location": "bench_center",
+          "slot": "tube_slot_A"
+        },
+        "source_step_id": "s1"
+      }
+    ]
+  },
+  "validation_result": {
+    "enabled": false,
+    "skipped_reason": "validator_disabled_by_config",
+    "valid": true,
+    "issue_count": 0,
+    "issues": []
+  },
+  "rounds": []
+}

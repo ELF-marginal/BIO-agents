@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Main Agent Plan Request",
+  "type": "object",
+  "required": ["task_no", "request_id", "protocol_text", "plan_context"],
+  "properties": {
+    "task_no": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "protocol_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan_context": {
+      "type": "object",
+      "required": [
+        "start_lab_state_path",
+        "terminate_lab_state_path",
+        "api_domain_path",
+        "safety_rules_path"
+      ],
+      "properties": {
+        "start_lab_state_path": { "type": "string" },
+        "terminate_lab_state_path": { "type": "string" },
+        "api_domain_path": { "type": "string" },
+        "safety_rules_path": { "type": "string" },
+        "main_output_dir": { "type": "string" },
+        "plan_output_dir": { "type": "string" }
+      }
+    },
+    "source_message": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

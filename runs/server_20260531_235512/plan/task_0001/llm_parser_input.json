@@ -1,0 +1,4 @@
+{
+  "protocol_text": "Open tube A",
+  "task": "Parse protocol text into structured protocol steps. Return JSON only."
+}

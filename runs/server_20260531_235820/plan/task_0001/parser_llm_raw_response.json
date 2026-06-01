@@ -1,0 +1,34 @@
+{
+  "provider": "deepseek",
+  "api_style": "openai_chat",
+  "model": "deepseek-chat",
+  "raw_response": {
+    "id": "603efc9a-fa89-406d-8dc0-878fbf4ddfd3",
+    "object": "chat.completion",
+    "created": 1780243114,
+    "model": "deepseek-v4-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"decision\": \"accept\",\n  \"reasoning_summary\": \"The protocol text describes a single step: using a pipette to transfer liquid from tube B to tube A. The action is 'transfer', the source is tube B, the destination is tube A, and the instrument is a pipette.\",\n  \"parsed_protocol\": {\n    \"protocol_id\": \"protocol_1\",\n    \"steps\": [\n      {\n        \"step_id\": \"s1\",\n        \"raw_text\": \"use the pipette to transfer liquid from tube B into tube A\",\n        \"action\": \"transfer\",\n        \"entities\": {\n          \"source\": \"tube B\",\n          \"destination\": \"tube A\",\n          \"instrument\": \"pipette\",\n          \"substance\": \"liquid\"\n        },\n        \"parameters\": {}\n      }\n    ]\n  },\n  \"assumptions\": []\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 124,
+      "completion_tokens": 183,
+      "total_tokens": 307,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 124
+    },
+    "system_fingerprint": "fp_8b330d02d0_prod0820_fp8_kvcache_20260402"
+  },
+  "content": "{\n  \"decision\": \"accept\",\n  \"reasoning_summary\": \"The protocol text describes a single step: using a pipette to transfer liquid from tube B to tube A. The action is 'transfer', the source is tube B, the destination is tube A, and the instrument is a pipette.\",\n  \"parsed_protocol\": {\n    \"protocol_id\": \"protocol_1\",\n    \"steps\": [\n      {\n        \"step_id\": \"s1\",\n        \"raw_text\": \"use the pipette to transfer liquid from tube B into tube A\",\n        \"action\": \"transfer\",\n        \"entities\": {\n          \"source\": \"tube B\",\n          \"destination\": \"tube A\",\n          \"instrument\": \"pipette\",\n          \"substance\": \"liquid\"\n        },\n        \"parameters\": {}\n      }\n    ]\n  },\n  \"assumptions\": []\n}"
+}

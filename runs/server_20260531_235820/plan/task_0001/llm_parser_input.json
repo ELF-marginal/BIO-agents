@@ -1,0 +1,4 @@
+{
+  "protocol_text": "use the pipette to transfer liquid from tube B into tube A",
+  "task": "Parse protocol text into structured protocol steps. Return JSON only."
+}

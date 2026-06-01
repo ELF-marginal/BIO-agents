@@ -1,0 +1,19 @@
+{
+  "decision": "accept",
+  "reasoning_summary": "The protocol text is a single step: opening tube A. It is clear and parseable.",
+  "parsed_protocol": {
+    "protocol_id": "protocol_1",
+    "steps": [
+      {
+        "step_id": "s1",
+        "raw_text": "Open tube A",
+        "action": "open",
+        "entities": {
+          "tube": "A"
+        },
+        "parameters": {}
+      }
+    ]
+  },
+  "assumptions": []
+}

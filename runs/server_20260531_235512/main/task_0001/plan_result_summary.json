@@ -1,0 +1,40 @@
+{
+  "task_no": 1,
+  "api_count": 4,
+  "workflow_id": "wf_task_1_c27aa60a",
+  "diagnostics": {
+    "task_no": 1,
+    "workflow_id": "wf_task_1_c27aa60a",
+    "api_count": 4,
+    "parser_enabled": true,
+    "grounder_enabled": true,
+    "validator_enabled": false,
+    "repair_enabled": false,
+    "validation_valid": true,
+    "repair_skipped_reason": "repair_disabled_by_config"
+  },
+  "output_files": {
+    "grounded_workflow": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\grounded_workflow.json",
+    "grounder_llm_parsed_response": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\grounder_llm_parsed_response.json",
+    "grounder_llm_raw_response": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\grounder_llm_raw_response.json",
+    "grounder_llm_request": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\grounder_llm_request.json",
+    "grounding_result": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\grounding_result.json",
+    "llm_grounding_input": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\llm_grounding_input.json",
+    "llm_grounding_parsed_output": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\llm_grounding_parsed_output.json",
+    "llm_parser_input": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\llm_parser_input.json",
+    "llm_parser_parsed_output": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\llm_parser_parsed_output.json",
+    "main_plan_context": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\main_plan_context.json",
+    "parsed_protocol": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\parsed_protocol.json",
+    "parser_llm_parsed_response": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\parser_llm_parsed_response.json",
+    "parser_llm_raw_response": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\parser_llm_raw_response.json",
+    "parser_llm_request": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\parser_llm_request.json",
+    "parser_preprocess": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\parser_preprocess.json",
+    "parser_result": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\parser_result.json",
+    "plan_config_snapshot": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\plan_config_snapshot.json",
+    "protocol_input": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\protocol_input.json",
+    "repair_result": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\repair_result.json",
+    "summary": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\summary.json",
+    "validation_result": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\validation_result.json",
+    "workflow": "D:\\Pycharmprojects\\Agent_server\\Agent\\runs\\server_20260531_235512\\plan\\task_0001\\workflow.json"
+  }
+}

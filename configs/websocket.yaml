@@ -1,0 +1,35 @@
+server:
+  host: "127.0.0.1"
+  port: 8765
+  path: "/ws"
+  max_message_size: 1048576
+
+protocol:
+  version: "1.0"
+  require_request_id: true
+  envelope_schema: "schemas/Websocket/envelope.schema.json"
+
+logging:
+  save_messages: true
+  save_dir: "runs/Websocket/messages"
+
+messages:
+  plan:
+    direction: "robot_to_main"
+    schema: "schemas/Websocket/robot_plan_request.schema.json"
+    handler: "handle_plan_request"
+
+  error:
+    direction: "robot_to_main"
+    schema: "schemas/Websocket/robot_error_feedback.schema.json"
+    handler: "handle_robot_error"
+
+  success:
+    direction: "robot_to_main"
+    schema: "schemas/Websocket/robot_success_feedback.schema.json"
+    handler: "handle_robot_success"
+
+outgoing_messages:
+  plan:
+    direction: "main_to_robot"
+    schema: "schemas/Websocket/main_plan_response.schema.json"
